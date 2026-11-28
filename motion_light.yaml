@@ -1,30 +1,22 @@
 blueprint:
   name: Motion Light Blueprint
   description: >
-    Turns one or more lights or switches on when motion is detected by one or
-    more binary sensors, and turns them off after a configurable delay once all
-    sensors are clear. Lights that were already on before motion started are
-    left untouched and will not be turned off by this automation.
+    Turns lights on when motion is detected, off after all sensors are clear
+    for a configurable delay. Lights switched on manually are never turned off
+    by this automation.
 
-    SETUP (4 helpers + 1 automation):
-
-    1) Create 3 toggle helpers: Settings → Devices & Services → Helpers → Toggle.
-       Name them for example "Master Enable", "Only When Dark", "Auto State".
-
-    2) Create 1 dropdown helper: Settings → Devices & Services → Helpers → Dropdown list.
-       Name it "Motion Override" and add exactly these 3 options: Auto, On, Off.
-
+    SETUP:
+    1) Create 3 toggle helpers (Master Enable, Only When Dark, Auto State).
+    2) Create 1 dropdown helper (Motion Override) with options: Auto, On, Off.
     3) Add this blueprint as an automation and select your entities below.
-
-    4) (Optional) Select a Cycle Switch below. One press of that switch cycles
-       the override: Auto → On → Off → Auto. No second automation needed.
+    4) (Optional) Cycle Switch: one press cycles Auto → On → Off → Auto.
 
     BEHAVIOR:
-    • Any motion → all lights turn on (if they were off).
-    • All sensors clear + delay elapses → all lights turn off (only if this automation turned them on).
-    • Override "On" → forces lights on; automation paused.
-    • Override "Off" → forces lights off; automation paused.
-    • Override "Auto" → normal motion automation resumes.
+    • Any motion → lights on.
+    • All clear + delay → lights off (only if automation turned them on).
+    • Override "On" → lights forced on.
+    • Override "Off" → lights forced off.
+    • Override "Auto" → lamp blinks once, then normal motion control resumes.
   domain: automation
   input:
     motion_sensors:

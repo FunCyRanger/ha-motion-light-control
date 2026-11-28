@@ -1,90 +1,28 @@
 # Motion Light Blueprint
 
-A reusable Home Assistant **blueprint** that turns lights on when motion is detected, keeps them on for a configurable delay after all motion sensors are clear, and then turns them off — unless you turned the lights on yourself.
+Turns lights on when motion is detected, off after all sensors are clear for a set delay. Lights you switched on manually are never turned off by this automation.
 
-It also includes a **manual override** (Auto / On / Off) so you can force the lights with a single hardware switch or dashboard toggle.
+## Setup
 
-## What it does
+1. **Create 4 helpers** (Settings → Devices & Services → Helpers):
+   - 3 × Toggle: `master_enable`, `only_when_dark`, `auto_state`
+   - 1 × Dropdown list: `motion_override` with options `Auto`, `On`, `Off`
 
-| Situation | Result |
-|-----------|--------|
-| Any motion sensor detects motion | All lights turn on (if off) |
-| One sensor clears, others still active | Lights stay on |
-| All sensors clear, delay elapses | All lights turn off (only if automation turned them on) |
-| Light turned on manually before detection | Automation leaves it alone |
-| Override set to **On** | Lights forced on, automation paused |
-| Override set to **Off** | Lights forced off, automation paused |
-| Override set to **Auto** | Normal motion automation resumes; controlled lamp blinks once (on-off-on-off) to confirm |
-| Master enable switch off | Automation does nothing |
-| Only-when-dark switch on, but it's daytime | Lights will not turn on |
+2. **Add blueprint**: copy `motion_light.yaml` to `config/blueprints/`, reload blueprints in Home Assistant.
 
-## Files
+3. **Create automation** from the blueprint and select your entities.
 
-- `motion_light.yaml` — the blueprint (includes cycle switch support)
-- This `README.md` — installation and usage guide
+## Behavior
 
-## Installation
+| Override | Lights |
+|----------|--------|
+| Any motion | All lights turn on (if off) |
+| All clear + delay | Lights turn off (only if automation turned them on) |
+| Override = On | Lights forced on |
+| Override = Off | Lights forced off |
+| Override = Auto | Lamp blinks once, then normal motion control resumes |
 
-### 1. Create helpers
+## Optional
 
-Go to **Settings → Devices & Services → Helpers → Create Helper** and create these:
-
-| Helper | Type | Example entity ID | Purpose |
-|--------|------|-------------------|---------|
-| Master Enable | Toggle | `input_boolean.master_enable` | Turn this off to disable the automation entirely |
-| Only When Dark | Toggle | `input_boolean.only_when_dark` | Turn on to restrict activation to sunset → sunrise |
-| Automation State | Toggle | `input_boolean.auto_state` | Internal memory used by the automation (do not touch manually) |
-| Manual Override | Dropdown list | `input_select.motion_override` | Options: `Auto`, `On`, `Off` |
-
-> For the **Manual Override** dropdown, add exactly three options: `Auto`, `On`, `Off`. You can add this helper to your dashboard for quick manual control.
-
-### 2. Add the blueprint
-
-Copy the file into your Home Assistant config folder:
-
-```
-config/blueprints/motion_light.yaml
-```
-
-Then go to **Settings → Automations & Scenes → Blueprints** and click **Reload blueprints** (or restart Home Assistant).
-
-### 3. Create an automation from the blueprint
-
-1. Go to **Settings → Automations & Scenes → Automations → Create Automation**
-2. Select **Motion Light Blueprint**
-3. Configure the inputs:
-
-| Input | What to select |
-|-------|----------------|
-| Motion sensors | One or more binary sensors (e.g. `binary_sensor.cam1_person_detection`, `binary_sensor.garden_motion`) |
-| Lights or switches to control | One or more lights/switches (e.g. `switch.nali_nachtlicht`, `light.hallway`) |
-| Delay after all clear | Seconds to stay on after all sensors are clear (slider: 1–10 minutes) |
-| Master enable switch | `input_boolean.master_enable` |
-| Only-when-dark switch | `input_boolean.only_when_dark` |
-| Manual override | `input_select.motion_override` |
-| Automation state helper | `input_boolean.auto_state` |
-| Cycle switch (optional) | Your hardware switch/button to cycle Auto → On → Off |
-| Transition | Fade time in seconds (default: `1`) |
-
-4. Save and enable the automation.
-
-### 4. Cycle the override with a hardware switch (optional)
-
-Select your switch in the **Cycle Switch** input when you create the automation from the blueprint. Each press cycles **Auto → On → Off → Auto** automatically — no second automation needed.
-
-## How it works under the hood
-
-- **Detection:** Every motion sensor has a `motion.detected` trigger. If any sensor sees motion, the lights turn on.
-- **All-clear delay:** Every motion sensor has a `motion.cleared` trigger. When the last sensor goes clear, the automation waits the configured delay. If motion is detected again during that wait, the timer is cancelled and the lights stay on.
-- **Manual respect:** The automation only turns lights off if it was the one that turned them on (tracked by the `auto_flag` helper). If you switched a light on manually, the flag stays off and the light is never turned off by this automation.
-- **Override:** The `input_select` lets you force the lights on or off. Switching back to `Auto` immediately evaluates the current motion state and resumes normal operation. The controlled lamp blinks once (on-off-on-off, 300 ms each) to confirm Auto mode is active.
-
-## Requirements
-
-- Home Assistant with blueprint support
-- At least one binary sensor for motion/person detection
-- Four helpers (see step 1)
-
-## License
-
-Use freely. No warranty.
+- **Cycle Switch**: assign a hardware switch/button to cycle Auto → On → Off → Auto with one press.
+- **Only-when-dark**: enable to restrict activation to sunset → sunrise.
