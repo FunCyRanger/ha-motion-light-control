@@ -124,32 +124,32 @@ actions:
           - variables:
               lights_were_off: >-
                 {{ expand(light_entities) | selectattr('state', 'eq', 'off') | list | count > 0 }}
-            - if:
-                - condition: state
-                  entity_id: !input enable_switch
-                  state: 'on'
-                - condition: template
-                  value_template: >-
-                    {{ states(override_select) != 'off' }}
-                - condition: template
-                  value_template: >-
-                    {{ not states(dark_mode_switch) == 'on' or states('sun.sun') == 'below_horizon' }}
-              then:
-                - action: homeassistant.turn_on
-                  target:
-                    entity_id: !input light_entities
-                  data:
-                    transition: !input transition
-                - if:
-                    - condition: state
-                      entity_id: !input override_select
-                      state: 'auto'
-                    - condition: template
-                      value_template: "{{ lights_were_off }}"
-                  then:
-                    - action: input_boolean.turn_on
-                      target:
-                        entity_id: !input auto_flag
+          - if:
+              - condition: state
+                entity_id: !input enable_switch
+                state: 'on'
+              - condition: template
+                value_template: >-
+                  {{ states(override_select) != 'off' }}
+              - condition: template
+                value_template: >-
+                  {{ not states(dark_mode_switch) == 'on' or states('sun.sun') == 'below_horizon' }}
+            then:
+              - action: homeassistant.turn_on
+                target:
+                  entity_id: !input light_entities
+                data:
+                  transition: !input transition
+              - if:
+                  - condition: state
+                    entity_id: !input override_select
+                    state: 'auto'
+                  - condition: template
+                    value_template: "{{ lights_were_off }}"
+                then:
+                  - action: input_boolean.turn_on
+                    target:
+                      entity_id: !input auto_flag
 
       - conditions:
           - condition: trigger
@@ -167,7 +167,7 @@ actions:
                   - trigger: motion.detected
                     target:
                       entity_id: !input motion_sensors
-                  timeout: !input off_delay
+                timeout: !input off_delay
               - if:
                   - condition: template
                     value_template: "{{ not wait.triggered }}"
