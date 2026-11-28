@@ -1,0 +1,238 @@
+blueprint:
+  name: Motion Sensor Light Control
+  description: >
+    Turns one or more lights or switches on when motion is detected by one or
+    more binary sensors, and turns them off after a configurable delay once all
+    sensors are clear. Lights that were already on before motion started are
+    left untouched and will not be turned off by this automation.
+
+    SETUP (4 helpers + 1 automation):
+
+    1) Create 3 toggle helpers: Settings → Devices & Services → Helpers → Toggle.
+       Name them for example "Master Enable", "Only When Dark", "Auto State".
+
+    2) Create 1 dropdown helper: Settings → Devices & Services → Helpers → Dropdown list.
+       Name it "Motion Override" and add exactly these 3 options: Auto, On, Off.
+
+    3) Add this blueprint as an automation and select your entities below.
+
+    4) (Optional) Use one hardware switch or button to cycle the override:
+       create a second automation that triggers on your switch and calls
+       input_select.select_next on the Motion Override dropdown. Each press
+       cycles Auto → On → Off → Auto.
+
+    BEHAVIOR:
+    • Any motion → all lights turn on (if they were off).
+    • All sensors clear + delay elapses → all lights turn off (only if this automation turned them on).
+    • Override "On" → forces lights on; automation paused.
+    • Override "Off" → forces lights off; automation paused.
+    • Override "Auto" → normal motion automation resumes.
+  domain: automation
+  input:
+    motion_sensors:
+      name: Motion sensors
+      description: Binary sensors that detect motion or persons.
+      selector:
+        entity:
+          domain: binary_sensor
+          multiple: true
+    light_entities:
+      name: Lights or switches to control
+      description: The entities to turn on/off.
+      selector:
+        entity:
+          domain: [light, switch]
+          multiple: true
+    off_delay:
+      name: Delay after all clear (seconds)
+      description: How long to keep the lights on after all motion sensors are clear.
+      default: 120
+      selector:
+        number:
+          min: 60
+          max: 600
+          unit_of_measurement: seconds
+          mode: slider
+    enable_switch:
+      name: Master enable switch
+      description: input_boolean to enable/disable this automation.
+      selector:
+        entity:
+          domain: input_boolean
+    dark_mode_switch:
+      name: Only-when-dark switch
+      description: input_boolean that restricts activation to night time (sunset → sunrise).
+      selector:
+        entity:
+          domain: input_boolean
+    override_select:
+      name: Manual override
+      description: >
+        input_select with three options: Auto, On, Off.
+        Auto = normal automation, On = force lights on, Off = force lights off.
+      selector:
+        entity:
+          domain: input_select
+    auto_flag:
+      name: Automation state helper
+      description: input_boolean used internally to remember if the automation turned the lights on.
+      selector:
+        entity:
+          domain: input_boolean
+    transition:
+      name: Transition (seconds)
+      description: Fade time when turning lights on/off (lights only; switches ignore this).
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 60
+          unit_of_measurement: seconds
+          mode: box
+
+mode: single
+triggers:
+  - trigger: motion.detected
+    target:
+      entity_id: !input motion_sensors
+    id: detected
+  - trigger: motion.cleared
+    target:
+      entity_id: !input motion_sensors
+    id: cleared
+  - trigger: state
+    entity_id: !input override_select
+    id: override_changed
+
+conditions: []
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: detected
+        sequence:
+          - variables:
+              lights_were_off: >-
+                {{ expand(light_entities) | selectattr('state', 'eq', 'off') | list | count > 0 }}
+            - if:
+                - condition: state
+                  entity_id: !input enable_switch
+                  state: 'on'
+                - condition: template
+                  value_template: >-
+                    {{ states(override_select) != 'off' }}
+                - condition: template
+                  value_template: >-
+                    {{ not states(dark_mode_switch) == 'on' or states('sun.sun') == 'below_horizon' }}
+              then:
+                - action: homeassistant.turn_on
+                  target:
+                    entity_id: !input light_entities
+                  data:
+                    transition: !input transition
+                - if:
+                    - condition: state
+                      entity_id: !input override_select
+                      state: 'auto'
+                    - condition: template
+                      value_template: "{{ lights_were_off }}"
+                  then:
+                    - action: input_boolean.turn_on
+                      target:
+                        entity_id: !input auto_flag
+
+      - conditions:
+          - condition: trigger
+            id: cleared
+        sequence:
+          - if:
+              - condition: state
+                entity_id: !input enable_switch
+                state: 'on'
+              - condition: state
+                entity_id: !input override_select
+                state: 'auto'
+            then:
+              - wait_for_trigger:
+                  - trigger: motion.detected
+                    target:
+                      entity_id: !input motion_sensors
+                  timeout: !input off_delay
+              - if:
+                  - condition: template
+                    value_template: "{{ not wait.triggered }}"
+                then:
+                  - if:
+                      - condition: template
+                        value_template: >-
+                          {{ expand(motion_sensors) | selectattr('state', 'eq', 'on') | list | count == 0 }}
+                      - condition: state
+                        entity_id: !input auto_flag
+                        state: 'on'
+                    then:
+                      - action: homeassistant.turn_off
+                        target:
+                          entity_id: !input light_entities
+                        data:
+                          transition: !input transition
+                      - action: input_boolean.turn_off
+                        target:
+                          entity_id: !input auto_flag
+
+      - conditions:
+          - condition: trigger
+            id: override_changed
+        sequence:
+          - if:
+              - condition: state
+                entity_id: !input enable_switch
+                state: 'on'
+            then:
+              - choose:
+                  - conditions:
+                      - condition: state
+                        entity_id: !input override_select
+                        state: 'on'
+                    sequence:
+                      - action: homeassistant.turn_on
+                        target:
+                          entity_id: !input light_entities
+                        data:
+                          transition: !input transition
+                  - conditions:
+                      - condition: state
+                        entity_id: !input override_select
+                        state: 'off'
+                    sequence:
+                      - action: homeassistant.turn_off
+                        target:
+                          entity_id: !input light_entities
+                        data:
+                          transition: !input transition
+                  - conditions:
+                      - condition: state
+                        entity_id: !input override_select
+                        state: 'auto'
+                    sequence:
+                      - if:
+                          - condition: template
+                            value_template: >-
+                              {{ expand(motion_sensors) | selectattr('state', 'eq', 'on') | list | count > 0 }}
+                        then:
+                          - action: homeassistant.turn_on
+                            target:
+                              entity_id: !input light_entities
+                            data:
+                              transition: !input transition
+                          - action: input_boolean.turn_on
+                            target:
+                              entity_id: !input auto_flag
+                        else:
+                          - action: homeassistant.turn_off
+                            target:
+                              entity_id: !input light_entities
+                            data:
+                              transition: !input transition
+                          - action: input_boolean.turn_off
+                            target:
+                              entity_id: !input auto_flag
