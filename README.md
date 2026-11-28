@@ -1,4 +1,4 @@
-# Motion Sensor Light Control
+# Motion Light Blueprint
 
 A reusable Home Assistant **blueprint** that turns lights on when motion is detected, keeps them on for a configurable delay after all motion sensors are clear, and then turns them off — unless you turned the lights on yourself.
 
@@ -20,8 +20,8 @@ It also includes a **manual override** (Auto / On / Off) so you can force the li
 
 ## Files
 
-- `blueprints/automation/person_detection_light_control.yaml` — the blueprint
-- `automations/cycle_override_switch.yaml` — example automation to cycle the override with a hardware switch
+- `motion_light.yaml` — the blueprint
+- `cycle_override_switch.yaml` — example automation to cycle the override with a hardware switch
 - This `README.md` — installation and usage guide
 
 ## Installation
@@ -44,7 +44,7 @@ Go to **Settings → Devices & Services → Helpers → Create Helper** and crea
 Copy the file into your Home Assistant config folder:
 
 ```
-config/blueprints/automation/person_detection_light_control.yaml
+config/blueprints/motion_light.yaml
 ```
 
 Then go to **Settings → Automations & Scenes → Blueprints** and click **Reload blueprints** (or restart Home Assistant).
@@ -52,7 +52,7 @@ Then go to **Settings → Automations & Scenes → Blueprints** and click **Relo
 ### 3. Create an automation from the blueprint
 
 1. Go to **Settings → Automations & Scenes → Automations → Create Automation**
-2. Select **Motion Sensor Light Control**
+2. Select **Motion Light Blueprint**
 3. Configure the inputs:
 
 | Input | What to select |
@@ -70,7 +70,7 @@ Then go to **Settings → Automations & Scenes → Blueprints** and click **Relo
 
 ### 4. Cycle the override with a hardware switch (optional)
 
-If you have a wall switch or button you want to use to cycle through **Auto → On → Off → Auto**, use the example automation in `automations/cycle_override_switch.yaml`.
+If you have a wall switch or button you want to use to cycle through **Auto → On → Off → Auto**, use the example automation in `cycle_override_switch.yaml`.
 
 Adjust the trigger entity to match your switch. Each press calls `input_select.select_next`, which moves the dropdown to the next option.
 

@@ -1,5 +1,5 @@
 blueprint:
-  name: Motion Sensor Light Control
+  name: Motion Light Blueprint
   description: >
     Turns one or more lights or switches on when motion is detected by one or
     more binary sensors, and turns them off after a configurable delay once all
