@@ -14,7 +14,7 @@ It also includes a **manual override** (Auto / On / Off) so you can force the li
 | Light turned on manually before detection | Automation leaves it alone |
 | Override set to **On** | Lights forced on, automation paused |
 | Override set to **Off** | Lights forced off, automation paused |
-| Override set to **Auto** | Normal motion automation resumes |
+| Override set to **Auto** | Normal motion automation resumes; controlled lamp blinks once (on-off-on-off) to confirm |
 | Master enable switch off | Automation does nothing |
 | Only-when-dark switch on, but it's daytime | Lights will not turn on |
 
@@ -63,6 +63,7 @@ Then go to **Settings → Automations & Scenes → Blueprints** and click **Relo
 | Only-when-dark switch | `input_boolean.only_when_dark` |
 | Manual override | `input_select.motion_override` |
 | Automation state helper | `input_boolean.auto_state` |
+| Cycle switch (optional) | Your hardware switch/button to cycle Auto → On → Off |
 | Transition | Fade time in seconds (default: `1`) |
 
 4. Save and enable the automation.
@@ -76,7 +77,7 @@ Select your switch in the **Cycle Switch** input when you create the automation 
 - **Detection:** Every motion sensor has a `motion.detected` trigger. If any sensor sees motion, the lights turn on.
 - **All-clear delay:** Every motion sensor has a `motion.cleared` trigger. When the last sensor goes clear, the automation waits the configured delay. If motion is detected again during that wait, the timer is cancelled and the lights stay on.
 - **Manual respect:** The automation only turns lights off if it was the one that turned them on (tracked by the `auto_flag` helper). If you switched a light on manually, the flag stays off and the light is never turned off by this automation.
-- **Override:** The `input_select` lets you force the lights on or off. Switching back to `Auto` immediately evaluates the current motion state and resumes normal operation.
+- **Override:** The `input_select` lets you force the lights on or off. Switching back to `Auto` immediately evaluates the current motion state and resumes normal operation. The controlled lamp blinks once (on-off-on-off, 300 ms each) to confirm Auto mode is active.
 
 ## Requirements
 
