@@ -1,9 +1,9 @@
 blueprint:
   name: Motion Light Blueprint
   description: |
-    Turns lights on when motion is detected, off after all sensors are clear
-    for a configurable delay. Lights switched on manually are never turned off
-    by this automation.
+    Turns lights or switches on when motion is detected, off after all sensors
+    are clear for a configurable delay. Entities switched on manually are never
+    turned off by this automation.
 
     Setup:
     1. Create 3 toggle helpers: Master Enable, Only When Dark, Auto State
@@ -27,8 +27,8 @@ blueprint:
           domain: binary_sensor
           multiple: true
     light_entities:
-      name: Lights or switches to control
-      description: The entities to turn on/off.
+      name: Entities to control (lights or switches)
+      description: The lights or switches to turn on/off. Switches are fully supported.
       selector:
         entity:
           domain: [light, switch]

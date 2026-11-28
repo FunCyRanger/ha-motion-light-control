@@ -1,6 +1,6 @@
 # Motion Light Blueprint
 
-Turns lights on when motion is detected, off after all sensors are clear for a set delay. Lights you switched on manually are never turned off by this automation.
+Turns lights or switches on when motion is detected, off after all sensors are clear for a set delay. Entities you switched on manually are never turned off by this automation.
 
 ## Setup
 
@@ -14,13 +14,13 @@ Turns lights on when motion is detected, off after all sensors are clear for a s
 
 ## Behavior
 
-| Override | Lights |
-|----------|--------|
-| Any motion | All lights turn on (if off) |
-| All clear + delay | Lights turn off (only if automation turned them on) |
-| Override = On | Lights forced on |
-| Override = Off | Lights forced off |
-| Override = Auto | Lamp blinks once, then normal motion control resumes |
+| Override | Entities |
+|----------|----------|
+| Any motion | All turn on (if off) |
+| All clear + delay | Turn off (only if automation turned them on) |
+| Override = On | Forced on |
+| Override = Off | Forced off |
+| Override = Auto | Blinks once, then normal motion control resumes |
 
 ## Optional
 
