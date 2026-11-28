@@ -1,22 +1,22 @@
 blueprint:
   name: Motion Light Blueprint
-  description: >
+  description: |
     Turns lights on when motion is detected, off after all sensors are clear
     for a configurable delay. Lights switched on manually are never turned off
     by this automation.
 
-    SETUP:
-    1) Create 3 toggle helpers (Master Enable, Only When Dark, Auto State).
-    2) Create 1 dropdown helper (Motion Override) with options: Auto, On, Off.
-    3) Add this blueprint as an automation and select your entities below.
-    4) (Optional) Cycle Switch: one press cycles Auto → On → Off → Auto.
+    Setup:
+    1. Create 3 toggle helpers: Master Enable, Only When Dark, Auto State
+    2. Create 1 dropdown helper: Motion Override with options Auto, On, Off
+    3. Add this blueprint as an automation and select your entities
+    4. (Optional) Cycle Switch: one press cycles Auto → On → Off → Auto
 
-    BEHAVIOR:
-    • Any motion → lights on.
-    • All clear + delay → lights off (only if automation turned them on).
-    • Override "On" → lights forced on.
-    • Override "Off" → lights forced off.
-    • Override "Auto" → lamp blinks once, then normal motion control resumes.
+    Behavior:
+    • Any motion → lights turn on
+    • All sensors clear + delay → lights turn off (only if automation turned them on)
+    • Override "On" → lights forced on
+    • Override "Off" → lights forced off
+    • Override "Auto" → lamp blinks once, then normal motion control resumes
   domain: automation
   input:
     motion_sensors:
