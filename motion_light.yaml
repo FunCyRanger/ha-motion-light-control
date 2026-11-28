@@ -16,10 +16,8 @@ blueprint:
 
     3) Add this blueprint as an automation and select your entities below.
 
-    4) (Optional) Use one hardware switch or button to cycle the override:
-       create a second automation that triggers on your switch and calls
-       input_select.select_next on the Motion Override dropdown. Each press
-       cycles Auto → On → Off → Auto.
+    4) (Optional) Select a Cycle Switch below. One press of that switch cycles
+       the override: Auto → On → Off → Auto. No second automation needed.
 
     BEHAVIOR:
     • Any motion → all lights turn on (if they were off).
@@ -73,6 +71,14 @@ blueprint:
       selector:
         entity:
           domain: input_select
+    cycle_switch:
+      name: Cycle switch
+      description: >
+        Hardware switch or button that cycles the manual override
+        (Auto → On → Off → Auto). Each press calls input_select.select_next
+        on the Manual Override helper. Leave empty to skip.
+      selector:
+        entity:
     auto_flag:
       name: Automation state helper
       description: input_boolean used internally to remember if the automation turned the lights on.
@@ -103,6 +109,10 @@ triggers:
   - trigger: state
     entity_id: !input override_select
     id: override_changed
+  - trigger: state
+    entity_id: !input cycle_switch
+    to: 'on'
+    id: cycle_switch_pressed
 
 conditions: []
 actions:
@@ -236,3 +246,10 @@ actions:
                           - action: input_boolean.turn_off
                             target:
                               entity_id: !input auto_flag
+      - conditions:
+          - condition: trigger
+            id: cycle_switch_pressed
+        sequence:
+          - action: input_select.select_next
+            target:
+              entity_id: !input override_select

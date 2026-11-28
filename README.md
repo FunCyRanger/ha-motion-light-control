@@ -20,8 +20,7 @@ It also includes a **manual override** (Auto / On / Off) so you can force the li
 
 ## Files
 
-- `motion_light.yaml` — the blueprint
-- `cycle_override_switch.yaml` — example automation to cycle the override with a hardware switch
+- `motion_light.yaml` — the blueprint (includes cycle switch support)
 - This `README.md` — installation and usage guide
 
 ## Installation
@@ -70,9 +69,7 @@ Then go to **Settings → Automations & Scenes → Blueprints** and click **Relo
 
 ### 4. Cycle the override with a hardware switch (optional)
 
-If you have a wall switch or button you want to use to cycle through **Auto → On → Off → Auto**, use the example automation in `cycle_override_switch.yaml`.
-
-Adjust the trigger entity to match your switch. Each press calls `input_select.select_next`, which moves the dropdown to the next option.
+Select your switch in the **Cycle Switch** input when you create the automation from the blueprint. Each press cycles **Auto → On → Off → Auto** automatically — no second automation needed.
 
 ## How it works under the hood
 
