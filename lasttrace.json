@@ -1,12 +1,12 @@
 {
   "trace": {
-    "last_step": "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0/entity_id/0",
-    "run_id": "f62a61d8afd80d77f5b661c4c33106b7",
+    "last_step": "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0",
+    "run_id": "75124c5f4b51641c83671f89c5a47845",
     "state": "stopped",
     "script_execution": "finished",
     "timestamp": {
-      "start": "2026-11-29T16:19:07.408975+00:00",
-      "finish": "2026-11-29T16:19:07.409896+00:00"
+      "start": "2026-11-29T16:24:13.923661+00:00",
+      "finish": "2026-11-29T16:24:13.925544+00:00"
     },
     "domain": "automation",
     "item_id": "1795896175562",
@@ -15,24 +15,24 @@
       "trigger/2": [
         {
           "path": "trigger/2",
-          "timestamp": "2026-11-29T16:19:07.409025+00:00",
+          "timestamp": "2026-11-29T16:24:13.923753+00:00",
           "changed_variables": {
             "this": {
               "entity_id": "automation.motion_light_blueprint",
               "state": "on",
               "attributes": {
                 "id": "1795896175562",
-                "last_triggered": "2026-11-29T16:05:56.650785+00:00",
+                "last_triggered": "2026-11-29T16:24:10.968322+00:00",
                 "mode": "single",
                 "current": 0,
                 "friendly_name": "MotionLight_Außen "
               },
-              "last_changed": "2026-11-29T15:56:34.431364+00:00",
-              "last_reported": "2026-11-29T16:05:56.651191+00:00",
-              "last_updated": "2026-11-29T16:05:56.651191+00:00",
+              "last_changed": "2026-11-29T16:23:16.571911+00:00",
+              "last_reported": "2026-11-29T16:24:10.970198+00:00",
+              "last_updated": "2026-11-29T16:24:10.970198+00:00",
               "context": {
-                "id": "01M8M0WM9A3SZTEWZYZ6GBQN9V",
-                "parent_id": "01M8M0WM9AS2QG6XY340W0RQE8",
+                "id": "01M8M1Y0YR1Q8BXJHKNNCFS6MP",
+                "parent_id": "01M8M1Y0YQ5VFN04ZC2FHRYZ3R",
                 "user_id": null
               }
             },
@@ -44,7 +44,7 @@
               "entity_id": "input_select.motionlight_dropdown",
               "from_state": {
                 "entity_id": "input_select.motionlight_dropdown",
-                "state": "Auto",
+                "state": "Off",
                 "attributes": {
                   "options": [
                     "Auto",
@@ -54,11 +54,11 @@
                   "editable": true,
                   "friendly_name": "MotionLight_dropdown"
                 },
-                "last_changed": "2026-11-29T15:47:46.574361+00:00",
-                "last_reported": "2026-11-29T15:47:46.574361+00:00",
-                "last_updated": "2026-11-29T15:47:46.574361+00:00",
+                "last_changed": "2026-11-29T16:24:10.968082+00:00",
+                "last_reported": "2026-11-29T16:24:10.968082+00:00",
+                "last_updated": "2026-11-29T16:24:10.968082+00:00",
                 "context": {
-                  "id": "01M8KZVBRENJ4MVWXFEDFV38D3",
+                  "id": "01M8M1Y0YQ5VFN04ZC2FHRYZ3R",
                   "parent_id": null,
                   "user_id": "2f30cd13280546a88789011be1bf57e8"
                 }
@@ -75,11 +75,11 @@
                   "editable": true,
                   "friendly_name": "MotionLight_dropdown"
                 },
-                "last_changed": "2026-11-29T16:19:07.408844+00:00",
-                "last_reported": "2026-11-29T16:19:07.408844+00:00",
-                "last_updated": "2026-11-29T16:19:07.408844+00:00",
+                "last_changed": "2026-11-29T16:24:13.923592+00:00",
+                "last_reported": "2026-11-29T16:24:13.923592+00:00",
+                "last_updated": "2026-11-29T16:24:13.923592+00:00",
                 "context": {
-                  "id": "01M8M1MRGGCWQSP4FZMV0KG6KR",
+                  "id": "01M8M1Y3V30H4DVA9NSPFXE3CV",
                   "parent_id": null,
                   "user_id": "2f30cd13280546a88789011be1bf57e8"
                 }
@@ -94,11 +94,11 @@
       "action/0": [
         {
           "path": "action/0",
-          "timestamp": "2026-11-29T16:19:07.409165+00:00",
+          "timestamp": "2026-11-29T16:24:13.923859+00:00",
           "changed_variables": {
             "context": {
-              "id": "01M8M1MRGG05DDRND72TBGRA8K",
-              "parent_id": "01M8M1MRGGCWQSP4FZMV0KG6KR",
+              "id": "01M8M1Y3V3M4CYD5EN30MAA20B",
+              "parent_id": "01M8M1Y3V30H4DVA9NSPFXE3CV",
               "user_id": null
             }
           },
@@ -110,7 +110,7 @@
       "action/0/choose/0": [
         {
           "path": "action/0/choose/0",
-          "timestamp": "2026-11-29T16:19:07.409225+00:00",
+          "timestamp": "2026-11-29T16:24:13.923913+00:00",
           "result": {
             "result": false
           }
@@ -119,7 +119,7 @@
       "action/0/choose/0/conditions/0": [
         {
           "path": "action/0/choose/0/conditions/0",
-          "timestamp": "2026-11-29T16:19:07.409258+00:00",
+          "timestamp": "2026-11-29T16:24:13.923934+00:00",
           "result": {
             "result": false
           }
@@ -128,7 +128,7 @@
       "action/0/choose/1": [
         {
           "path": "action/0/choose/1",
-          "timestamp": "2026-11-29T16:19:07.409289+00:00",
+          "timestamp": "2026-11-29T16:24:13.923964+00:00",
           "result": {
             "result": false
           }
@@ -137,7 +137,7 @@
       "action/0/choose/1/conditions/0": [
         {
           "path": "action/0/choose/1/conditions/0",
-          "timestamp": "2026-11-29T16:19:07.409301+00:00",
+          "timestamp": "2026-11-29T16:24:13.923977+00:00",
           "result": {
             "result": false
           }
@@ -146,7 +146,7 @@
       "action/0/choose/2": [
         {
           "path": "action/0/choose/2",
-          "timestamp": "2026-11-29T16:19:07.409324+00:00",
+          "timestamp": "2026-11-29T16:24:13.923999+00:00",
           "result": {
             "result": true
           }
@@ -155,7 +155,7 @@
       "action/0/choose/2/conditions/0": [
         {
           "path": "action/0/choose/2/conditions/0",
-          "timestamp": "2026-11-29T16:19:07.409336+00:00",
+          "timestamp": "2026-11-29T16:24:13.924035+00:00",
           "result": {
             "result": true
           }
@@ -164,7 +164,7 @@
       "action/0/choose/2/sequence/0": [
         {
           "path": "action/0/choose/2/sequence/0",
-          "timestamp": "2026-11-29T16:19:07.409405+00:00",
+          "timestamp": "2026-11-29T16:24:13.924123+00:00",
           "result": {
             "choice": "then"
           }
@@ -173,7 +173,7 @@
       "action/0/choose/2/sequence/0/if": [
         {
           "path": "action/0/choose/2/sequence/0/if",
-          "timestamp": "2026-11-29T16:19:07.409429+00:00",
+          "timestamp": "2026-11-29T16:24:13.924148+00:00",
           "result": {
             "result": true
           }
@@ -182,7 +182,7 @@
       "action/0/choose/2/sequence/0/if/condition/0": [
         {
           "path": "action/0/choose/2/sequence/0/if/condition/0",
-          "timestamp": "2026-11-29T16:19:07.409442+00:00",
+          "timestamp": "2026-11-29T16:24:13.924160+00:00",
           "result": {
             "result": true
           }
@@ -191,7 +191,7 @@
       "action/0/choose/2/sequence/0/if/condition/0/entity_id/0": [
         {
           "path": "action/0/choose/2/sequence/0/if/condition/0/entity_id/0",
-          "timestamp": "2026-11-29T16:19:07.409455+00:00",
+          "timestamp": "2026-11-29T16:24:13.924172+00:00",
           "result": {
             "result": true,
             "state": "on",
@@ -202,94 +202,64 @@
       "action/0/choose/2/sequence/0/then/0": [
         {
           "path": "action/0/choose/2/sequence/0/then/0",
-          "timestamp": "2026-11-29T16:19:07.409534+00:00"
+          "timestamp": "2026-11-29T16:24:13.924238+00:00"
         }
       ],
       "action/0/choose/2/sequence/0/then/0/choose/0": [
         {
           "path": "action/0/choose/2/sequence/0/then/0/choose/0",
-          "timestamp": "2026-11-29T16:19:07.409659+00:00",
+          "timestamp": "2026-11-29T16:24:13.924266+00:00",
           "result": {
-            "result": false
+            "result": null
           }
         }
       ],
       "action/0/choose/2/sequence/0/then/0/choose/0/conditions/0": [
         {
           "path": "action/0/choose/2/sequence/0/then/0/choose/0/conditions/0",
-          "timestamp": "2026-11-29T16:19:07.409676+00:00",
-          "result": {
-            "result": false
-          }
-        }
-      ],
-      "action/0/choose/2/sequence/0/then/0/choose/0/conditions/0/entity_id/0": [
-        {
-          "path": "action/0/choose/2/sequence/0/then/0/choose/0/conditions/0/entity_id/0",
-          "timestamp": "2026-11-29T16:19:07.409688+00:00",
-          "result": {
-            "result": false,
-            "state": "On",
-            "wanted_state": "on"
-          }
+          "timestamp": "2026-11-29T16:24:13.924278+00:00",
+          "error": "In 'template' condition: UndefinedError: 'override_select' is undefined",
+          "template_errors": [
+            "'override_select' is undefined"
+          ]
         }
       ],
       "action/0/choose/2/sequence/0/then/0/choose/1": [
         {
           "path": "action/0/choose/2/sequence/0/then/0/choose/1",
-          "timestamp": "2026-11-29T16:19:07.409717+00:00",
+          "timestamp": "2026-11-29T16:24:13.924761+00:00",
           "result": {
-            "result": false
+            "result": null
           }
         }
       ],
       "action/0/choose/2/sequence/0/then/0/choose/1/conditions/0": [
         {
           "path": "action/0/choose/2/sequence/0/then/0/choose/1/conditions/0",
-          "timestamp": "2026-11-29T16:19:07.409730+00:00",
-          "result": {
-            "result": false
-          }
-        }
-      ],
-      "action/0/choose/2/sequence/0/then/0/choose/1/conditions/0/entity_id/0": [
-        {
-          "path": "action/0/choose/2/sequence/0/then/0/choose/1/conditions/0/entity_id/0",
-          "timestamp": "2026-11-29T16:19:07.409740+00:00",
-          "result": {
-            "result": false,
-            "state": "On",
-            "wanted_state": "off"
-          }
+          "timestamp": "2026-11-29T16:24:13.924780+00:00",
+          "error": "In 'template' condition: UndefinedError: 'override_select' is undefined",
+          "template_errors": [
+            "'override_select' is undefined"
+          ]
         }
       ],
       "action/0/choose/2/sequence/0/then/0/choose/2": [
         {
           "path": "action/0/choose/2/sequence/0/then/0/choose/2",
-          "timestamp": "2026-11-29T16:19:07.409765+00:00",
+          "timestamp": "2026-11-29T16:24:13.925116+00:00",
           "result": {
-            "result": false
+            "result": null
           }
         }
       ],
       "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0": [
         {
           "path": "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0",
-          "timestamp": "2026-11-29T16:19:07.409776+00:00",
-          "result": {
-            "result": false
-          }
-        }
-      ],
-      "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0/entity_id/0": [
-        {
-          "path": "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0/entity_id/0",
-          "timestamp": "2026-11-29T16:19:07.409784+00:00",
-          "result": {
-            "result": false,
-            "state": "On",
-            "wanted_state": "auto"
-          }
+          "timestamp": "2026-11-29T16:24:13.925136+00:00",
+          "error": "In 'template' condition: UndefinedError: 'override_select' is undefined",
+          "template_errors": [
+            "'override_select' is undefined"
+          ]
         }
       ]
     },
@@ -360,7 +330,7 @@
                     },
                     {
                       "condition": "template",
-                      "value_template": "{{ states(override_select_entity) != 'off' }}"
+                      "value_template": "{{ states(override_select_entity) | lower != 'off' }}"
                     },
                     {
                       "condition": "template",
@@ -382,9 +352,8 @@
                     {
                       "if": [
                         {
-                          "condition": "state",
-                          "entity_id": "input_select.motionlight_dropdown",
-                          "state": "auto"
+                          "condition": "template",
+                          "value_template": "{{ states(override_select) | lower == 'auto' }}"
                         },
                         {
                           "condition": "template",
@@ -427,9 +396,8 @@
                       "state": "on"
                     },
                     {
-                      "condition": "state",
-                      "entity_id": "input_select.motionlight_dropdown",
-                      "state": "auto"
+                      "condition": "template",
+                      "value_template": "{{ states(override_select) | lower == 'auto' }}"
                     }
                   ],
                   "then": [
@@ -514,9 +482,8 @@
                         {
                           "conditions": [
                             {
-                              "condition": "state",
-                              "entity_id": "input_select.motionlight_dropdown",
-                              "state": "on"
+                              "condition": "template",
+                              "value_template": "{{ states(override_select) | lower == 'on' }}"
                             }
                           ],
                           "sequence": [
@@ -536,9 +503,8 @@
                         {
                           "conditions": [
                             {
-                              "condition": "state",
-                              "entity_id": "input_select.motionlight_dropdown",
-                              "state": "off"
+                              "condition": "template",
+                              "value_template": "{{ states(override_select) | lower == 'off' }}"
                             }
                           ],
                           "sequence": [
@@ -558,9 +524,8 @@
                         {
                           "conditions": [
                             {
-                              "condition": "state",
-                              "entity_id": "input_select.motionlight_dropdown",
-                              "state": "auto"
+                              "condition": "template",
+                              "value_template": "{{ states(override_select) | lower == 'auto' }}"
                             }
                           ],
                           "sequence": [
@@ -719,8 +684,8 @@
       }
     },
     "context": {
-      "id": "01M8M1MRGG05DDRND72TBGRA8K",
-      "parent_id": "01M8M1MRGGCWQSP4FZMV0KG6KR",
+      "id": "01M8M1Y3V3M4CYD5EN30MAA20B",
+      "parent_id": "01M8M1Y3V30H4DVA9NSPFXE3CV",
       "user_id": null
     }
   },
@@ -730,11 +695,11 @@
       "message": "triggered by state of input_select.motionlight_dropdown",
       "source": "state of input_select.motionlight_dropdown",
       "entity_id": "automation.motion_light_blueprint",
-      "context_id": "01M8M1MRGG05DDRND72TBGRA8K",
+      "context_id": "01M8M1Y3V3M4CYD5EN30MAA20B",
       "item_id": "1795896175562",
-      "run_id": "f62a61d8afd80d77f5b661c4c33106b7",
+      "run_id": "75124c5f4b51641c83671f89c5a47845",
       "domain": "automation",
-      "when": 1795969147.409105
+      "when": 1795969453.9237924
     }
   ]
 }

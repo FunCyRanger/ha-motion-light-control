@@ -6,7 +6,7 @@ blueprint:
     turned off by this automation.
 
     Setup:
-    1. Create 3 toggle helpers: Master Enable, Only When Dark, Auto State
+    1. Create 3 toggle helpers: Master Enable, Only At Night, Auto State
     2. Create 1 dropdown helper: Motion Override with options Auto, On, Off
     3. Add this blueprint as an automation and select your entities
     4. (Optional) Cycle Switch: one press cycles Auto → On → Off → Auto. Do NOT select a controlled light/switch as cycle switch.
@@ -50,8 +50,10 @@ blueprint:
         entity:
           domain: input_boolean
     dark_mode_switch:
-      name: Only-when-dark switch
-      description: input_boolean that restricts activation to night time (sunset → sunrise).
+      name: Only At Night
+      description: >
+        When ON: lights only turn on between sunset and sunrise.
+        When OFF: lights turn on at any time (day or night).
       selector:
         entity:
           domain: input_boolean

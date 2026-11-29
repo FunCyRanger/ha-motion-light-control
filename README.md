@@ -5,7 +5,7 @@ Turns lights or switches on when motion is detected, off after all sensors are c
 ## Setup
 
 1. **Create 4 helpers** (Settings → Devices & Services → Helpers):
-   - 3 × Toggle: `master_enable`, `only_when_dark`, `auto_state`
+   - 3 × Toggle: `master_enable`, `only_at_night`, `auto_state`
    - 1 × Dropdown list: `motion_override` with options `Auto`, `On`, `Off`
 
 2. **Add blueprint**: copy `motion_light.yaml` to `config/blueprints/`, reload blueprints in Home Assistant.
@@ -24,5 +24,5 @@ Turns lights or switches on when motion is detected, off after all sensors are c
 
 ## Optional
 
-- **Cycle Switch**: assign a hardware switch/button to cycle Auto → On → Off → Auto with one press.
-- **Only-when-dark**: enable to restrict activation to sunset → sunrise.
+- **Cycle Switch**: assign a hardware switch/button to cycle Auto → On → Off → Auto with one press. Do NOT select a controlled light/switch as cycle switch.
+- **Only At Night**: when ON, lights only turn on between sunset and sunrise. When OFF, lights turn on at any time.
