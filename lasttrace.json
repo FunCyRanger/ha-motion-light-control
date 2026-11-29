@@ -1,0 +1,740 @@
+{
+  "trace": {
+    "last_step": "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0/entity_id/0",
+    "run_id": "f62a61d8afd80d77f5b661c4c33106b7",
+    "state": "stopped",
+    "script_execution": "finished",
+    "timestamp": {
+      "start": "2026-11-29T16:19:07.408975+00:00",
+      "finish": "2026-11-29T16:19:07.409896+00:00"
+    },
+    "domain": "automation",
+    "item_id": "1795896175562",
+    "trigger": "state of input_select.motionlight_dropdown",
+    "trace": {
+      "trigger/2": [
+        {
+          "path": "trigger/2",
+          "timestamp": "2026-11-29T16:19:07.409025+00:00",
+          "changed_variables": {
+            "this": {
+              "entity_id": "automation.motion_light_blueprint",
+              "state": "on",
+              "attributes": {
+                "id": "1795896175562",
+                "last_triggered": "2026-11-29T16:05:56.650785+00:00",
+                "mode": "single",
+                "current": 0,
+                "friendly_name": "MotionLight_Außen "
+              },
+              "last_changed": "2026-11-29T15:56:34.431364+00:00",
+              "last_reported": "2026-11-29T16:05:56.651191+00:00",
+              "last_updated": "2026-11-29T16:05:56.651191+00:00",
+              "context": {
+                "id": "01M8M0WM9A3SZTEWZYZ6GBQN9V",
+                "parent_id": "01M8M0WM9AS2QG6XY340W0RQE8",
+                "user_id": null
+              }
+            },
+            "trigger": {
+              "id": "override_changed",
+              "idx": "2",
+              "alias": null,
+              "platform": "state",
+              "entity_id": "input_select.motionlight_dropdown",
+              "from_state": {
+                "entity_id": "input_select.motionlight_dropdown",
+                "state": "Auto",
+                "attributes": {
+                  "options": [
+                    "Auto",
+                    "Off",
+                    "On"
+                  ],
+                  "editable": true,
+                  "friendly_name": "MotionLight_dropdown"
+                },
+                "last_changed": "2026-11-29T15:47:46.574361+00:00",
+                "last_reported": "2026-11-29T15:47:46.574361+00:00",
+                "last_updated": "2026-11-29T15:47:46.574361+00:00",
+                "context": {
+                  "id": "01M8KZVBRENJ4MVWXFEDFV38D3",
+                  "parent_id": null,
+                  "user_id": "2f30cd13280546a88789011be1bf57e8"
+                }
+              },
+              "to_state": {
+                "entity_id": "input_select.motionlight_dropdown",
+                "state": "On",
+                "attributes": {
+                  "options": [
+                    "Auto",
+                    "Off",
+                    "On"
+                  ],
+                  "editable": true,
+                  "friendly_name": "MotionLight_dropdown"
+                },
+                "last_changed": "2026-11-29T16:19:07.408844+00:00",
+                "last_reported": "2026-11-29T16:19:07.408844+00:00",
+                "last_updated": "2026-11-29T16:19:07.408844+00:00",
+                "context": {
+                  "id": "01M8M1MRGGCWQSP4FZMV0KG6KR",
+                  "parent_id": null,
+                  "user_id": "2f30cd13280546a88789011be1bf57e8"
+                }
+              },
+              "for": null,
+              "attribute": null,
+              "description": "state of input_select.motionlight_dropdown"
+            }
+          }
+        }
+      ],
+      "action/0": [
+        {
+          "path": "action/0",
+          "timestamp": "2026-11-29T16:19:07.409165+00:00",
+          "changed_variables": {
+            "context": {
+              "id": "01M8M1MRGG05DDRND72TBGRA8K",
+              "parent_id": "01M8M1MRGGCWQSP4FZMV0KG6KR",
+              "user_id": null
+            }
+          },
+          "result": {
+            "choice": 2
+          }
+        }
+      ],
+      "action/0/choose/0": [
+        {
+          "path": "action/0/choose/0",
+          "timestamp": "2026-11-29T16:19:07.409225+00:00",
+          "result": {
+            "result": false
+          }
+        }
+      ],
+      "action/0/choose/0/conditions/0": [
+        {
+          "path": "action/0/choose/0/conditions/0",
+          "timestamp": "2026-11-29T16:19:07.409258+00:00",
+          "result": {
+            "result": false
+          }
+        }
+      ],
+      "action/0/choose/1": [
+        {
+          "path": "action/0/choose/1",
+          "timestamp": "2026-11-29T16:19:07.409289+00:00",
+          "result": {
+            "result": false
+          }
+        }
+      ],
+      "action/0/choose/1/conditions/0": [
+        {
+          "path": "action/0/choose/1/conditions/0",
+          "timestamp": "2026-11-29T16:19:07.409301+00:00",
+          "result": {
+            "result": false
+          }
+        }
+      ],
+      "action/0/choose/2": [
+        {
+          "path": "action/0/choose/2",
+          "timestamp": "2026-11-29T16:19:07.409324+00:00",
+          "result": {
+            "result": true
+          }
+        }
+      ],
+      "action/0/choose/2/conditions/0": [
+        {
+          "path": "action/0/choose/2/conditions/0",
+          "timestamp": "2026-11-29T16:19:07.409336+00:00",
+          "result": {
+            "result": true
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0": [
+        {
+          "path": "action/0/choose/2/sequence/0",
+          "timestamp": "2026-11-29T16:19:07.409405+00:00",
+          "result": {
+            "choice": "then"
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0/if": [
+        {
+          "path": "action/0/choose/2/sequence/0/if",
+          "timestamp": "2026-11-29T16:19:07.409429+00:00",
+          "result": {
+            "result": true
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0/if/condition/0": [
+        {
+          "path": "action/0/choose/2/sequence/0/if/condition/0",
+          "timestamp": "2026-11-29T16:19:07.409442+00:00",
+          "result": {
+            "result": true
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0/if/condition/0/entity_id/0": [
+        {
+          "path": "action/0/choose/2/sequence/0/if/condition/0/entity_id/0",
+          "timestamp": "2026-11-29T16:19:07.409455+00:00",
+          "result": {
+            "result": true,
+            "state": "on",
+            "wanted_state": "on"
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0/then/0": [
+        {
+          "path": "action/0/choose/2/sequence/0/then/0",
+          "timestamp": "2026-11-29T16:19:07.409534+00:00"
+        }
+      ],
+      "action/0/choose/2/sequence/0/then/0/choose/0": [
+        {
+          "path": "action/0/choose/2/sequence/0/then/0/choose/0",
+          "timestamp": "2026-11-29T16:19:07.409659+00:00",
+          "result": {
+            "result": false
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0/then/0/choose/0/conditions/0": [
+        {
+          "path": "action/0/choose/2/sequence/0/then/0/choose/0/conditions/0",
+          "timestamp": "2026-11-29T16:19:07.409676+00:00",
+          "result": {
+            "result": false
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0/then/0/choose/0/conditions/0/entity_id/0": [
+        {
+          "path": "action/0/choose/2/sequence/0/then/0/choose/0/conditions/0/entity_id/0",
+          "timestamp": "2026-11-29T16:19:07.409688+00:00",
+          "result": {
+            "result": false,
+            "state": "On",
+            "wanted_state": "on"
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0/then/0/choose/1": [
+        {
+          "path": "action/0/choose/2/sequence/0/then/0/choose/1",
+          "timestamp": "2026-11-29T16:19:07.409717+00:00",
+          "result": {
+            "result": false
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0/then/0/choose/1/conditions/0": [
+        {
+          "path": "action/0/choose/2/sequence/0/then/0/choose/1/conditions/0",
+          "timestamp": "2026-11-29T16:19:07.409730+00:00",
+          "result": {
+            "result": false
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0/then/0/choose/1/conditions/0/entity_id/0": [
+        {
+          "path": "action/0/choose/2/sequence/0/then/0/choose/1/conditions/0/entity_id/0",
+          "timestamp": "2026-11-29T16:19:07.409740+00:00",
+          "result": {
+            "result": false,
+            "state": "On",
+            "wanted_state": "off"
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0/then/0/choose/2": [
+        {
+          "path": "action/0/choose/2/sequence/0/then/0/choose/2",
+          "timestamp": "2026-11-29T16:19:07.409765+00:00",
+          "result": {
+            "result": false
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0": [
+        {
+          "path": "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0",
+          "timestamp": "2026-11-29T16:19:07.409776+00:00",
+          "result": {
+            "result": false
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0/entity_id/0": [
+        {
+          "path": "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0/entity_id/0",
+          "timestamp": "2026-11-29T16:19:07.409784+00:00",
+          "result": {
+            "result": false,
+            "state": "On",
+            "wanted_state": "auto"
+          }
+        }
+      ]
+    },
+    "config": {
+      "mode": "single",
+      "triggers": [
+        {
+          "trigger": "motion.detected",
+          "target": {
+            "entity_id": [
+              "binary_sensor.cam1_face_detection"
+            ]
+          },
+          "id": "detected"
+        },
+        {
+          "trigger": "motion.cleared",
+          "target": {
+            "entity_id": [
+              "binary_sensor.cam1_face_detection"
+            ]
+          },
+          "id": "cleared"
+        },
+        {
+          "trigger": "state",
+          "entity_id": "input_select.motionlight_dropdown",
+          "id": "override_changed"
+        },
+        {
+          "trigger": "state",
+          "entity_id": "switch.terrasse_aussenlampe8",
+          "to": "on",
+          "id": "cycle_switch_pressed"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "choose": [
+            {
+              "conditions": [
+                {
+                  "condition": "trigger",
+                  "id": "detected"
+                }
+              ],
+              "sequence": [
+                {
+                  "variables": {
+                    "motion_sensors_list": [
+                      "binary_sensor.cam1_face_detection"
+                    ],
+                    "light_entities_list": [
+                      "switch.terrasse_aussenlampe8"
+                    ],
+                    "override_select_entity": "input_select.motionlight_dropdown",
+                    "dark_mode_switch_entity": "input_boolean.motionlight_onlywhendark",
+                    "lights_were_off": "{{ expand(light_entities_list) | selectattr('state', 'eq', 'off') | list | count > 0 }}"
+                  }
+                },
+                {
+                  "if": [
+                    {
+                      "condition": "state",
+                      "entity_id": "input_boolean.motionlight_masterenable",
+                      "state": "on"
+                    },
+                    {
+                      "condition": "template",
+                      "value_template": "{{ states(override_select_entity) != 'off' }}"
+                    },
+                    {
+                      "condition": "template",
+                      "value_template": "{{ not states(dark_mode_switch_entity) == 'on' or states('sun.sun') == 'below_horizon' }}"
+                    }
+                  ],
+                  "then": [
+                    {
+                      "action": "homeassistant.turn_on",
+                      "target": {
+                        "entity_id": [
+                          "switch.terrasse_aussenlampe8"
+                        ]
+                      },
+                      "data": {
+                        "transition": 0
+                      }
+                    },
+                    {
+                      "if": [
+                        {
+                          "condition": "state",
+                          "entity_id": "input_select.motionlight_dropdown",
+                          "state": "auto"
+                        },
+                        {
+                          "condition": "template",
+                          "value_template": "{{ lights_were_off }}"
+                        }
+                      ],
+                      "then": [
+                        {
+                          "action": "input_boolean.turn_on",
+                          "target": {
+                            "entity_id": "input_boolean.motionlight_autostate"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "conditions": [
+                {
+                  "condition": "trigger",
+                  "id": "cleared"
+                }
+              ],
+              "sequence": [
+                {
+                  "variables": {
+                    "motion_sensors_list": [
+                      "binary_sensor.cam1_face_detection"
+                    ]
+                  }
+                },
+                {
+                  "if": [
+                    {
+                      "condition": "state",
+                      "entity_id": "input_boolean.motionlight_masterenable",
+                      "state": "on"
+                    },
+                    {
+                      "condition": "state",
+                      "entity_id": "input_select.motionlight_dropdown",
+                      "state": "auto"
+                    }
+                  ],
+                  "then": [
+                    {
+                      "wait_for_trigger": [
+                        {
+                          "trigger": "motion.detected",
+                          "target": {
+                            "entity_id": [
+                              "binary_sensor.cam1_face_detection"
+                            ]
+                          }
+                        }
+                      ],
+                      "timeout": 120
+                    },
+                    {
+                      "if": [
+                        {
+                          "condition": "template",
+                          "value_template": "{{ not wait.triggered }}"
+                        }
+                      ],
+                      "then": [
+                        {
+                          "if": [
+                            {
+                              "condition": "template",
+                              "value_template": "{{ expand(motion_sensors_list) | selectattr('state', 'eq', 'on') | list | count == 0 }}"
+                            },
+                            {
+                              "condition": "state",
+                              "entity_id": "input_boolean.motionlight_autostate",
+                              "state": "on"
+                            }
+                          ],
+                          "then": [
+                            {
+                              "action": "homeassistant.turn_off",
+                              "target": {
+                                "entity_id": [
+                                  "switch.terrasse_aussenlampe8"
+                                ]
+                              },
+                              "data": {
+                                "transition": 0
+                              }
+                            },
+                            {
+                              "action": "input_boolean.turn_off",
+                              "target": {
+                                "entity_id": "input_boolean.motionlight_autostate"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "conditions": [
+                {
+                  "condition": "trigger",
+                  "id": "override_changed"
+                }
+              ],
+              "sequence": [
+                {
+                  "if": [
+                    {
+                      "condition": "state",
+                      "entity_id": "input_boolean.motionlight_masterenable",
+                      "state": "on"
+                    }
+                  ],
+                  "then": [
+                    {
+                      "choose": [
+                        {
+                          "conditions": [
+                            {
+                              "condition": "state",
+                              "entity_id": "input_select.motionlight_dropdown",
+                              "state": "on"
+                            }
+                          ],
+                          "sequence": [
+                            {
+                              "action": "homeassistant.turn_on",
+                              "target": {
+                                "entity_id": [
+                                  "switch.terrasse_aussenlampe8"
+                                ]
+                              },
+                              "data": {
+                                "transition": 0
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "conditions": [
+                            {
+                              "condition": "state",
+                              "entity_id": "input_select.motionlight_dropdown",
+                              "state": "off"
+                            }
+                          ],
+                          "sequence": [
+                            {
+                              "action": "homeassistant.turn_off",
+                              "target": {
+                                "entity_id": [
+                                  "switch.terrasse_aussenlampe8"
+                                ]
+                              },
+                              "data": {
+                                "transition": 0
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "conditions": [
+                            {
+                              "condition": "state",
+                              "entity_id": "input_select.motionlight_dropdown",
+                              "state": "auto"
+                            }
+                          ],
+                          "sequence": [
+                            {
+                              "action": "homeassistant.turn_on",
+                              "target": {
+                                "entity_id": [
+                                  "switch.terrasse_aussenlampe8"
+                                ]
+                              },
+                              "data": {
+                                "transition": 0
+                              }
+                            },
+                            {
+                              "delay": {
+                                "milliseconds": 300
+                              }
+                            },
+                            {
+                              "action": "homeassistant.turn_off",
+                              "target": {
+                                "entity_id": [
+                                  "switch.terrasse_aussenlampe8"
+                                ]
+                              },
+                              "data": {
+                                "transition": 0
+                              }
+                            },
+                            {
+                              "delay": {
+                                "milliseconds": 300
+                              }
+                            },
+                            {
+                              "action": "homeassistant.turn_on",
+                              "target": {
+                                "entity_id": [
+                                  "switch.terrasse_aussenlampe8"
+                                ]
+                              },
+                              "data": {
+                                "transition": 0
+                              }
+                            },
+                            {
+                              "delay": {
+                                "milliseconds": 300
+                              }
+                            },
+                            {
+                              "variables": {
+                                "motion_sensors_list": [
+                                  "binary_sensor.cam1_face_detection"
+                                ]
+                              }
+                            },
+                            {
+                              "if": [
+                                {
+                                  "condition": "template",
+                                  "value_template": "{{ expand(motion_sensors_list) | selectattr('state', 'eq', 'on') | list | count > 0 }}"
+                                }
+                              ],
+                              "then": [
+                                {
+                                  "action": "homeassistant.turn_on",
+                                  "target": {
+                                    "entity_id": [
+                                      "switch.terrasse_aussenlampe8"
+                                    ]
+                                  },
+                                  "data": {
+                                    "transition": 0
+                                  }
+                                },
+                                {
+                                  "action": "input_boolean.turn_on",
+                                  "target": {
+                                    "entity_id": "input_boolean.motionlight_autostate"
+                                  }
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "action": "homeassistant.turn_off",
+                                  "target": {
+                                    "entity_id": [
+                                      "switch.terrasse_aussenlampe8"
+                                    ]
+                                  },
+                                  "data": {
+                                    "transition": 0
+                                  }
+                                },
+                                {
+                                  "action": "input_boolean.turn_off",
+                                  "target": {
+                                    "entity_id": "input_boolean.motionlight_autostate"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "conditions": [
+                {
+                  "condition": "trigger",
+                  "id": "cycle_switch_pressed"
+                }
+              ],
+              "sequence": [
+                {
+                  "action": "input_select.select_next",
+                  "target": {
+                    "entity_id": "input_select.motionlight_dropdown"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "1795896175562",
+      "alias": "MotionLight_Außen ",
+      "description": ""
+    },
+    "blueprint_inputs": {
+      "id": "1795896175562",
+      "alias": "MotionLight_Außen ",
+      "description": "",
+      "use_blueprint": {
+        "path": "FunCyRanger/motion_light.yaml",
+        "input": {
+          "motion_sensors": [
+            "binary_sensor.cam1_face_detection"
+          ],
+          "light_entities": [
+            "switch.terrasse_aussenlampe8"
+          ],
+          "enable_switch": "input_boolean.motionlight_masterenable",
+          "dark_mode_switch": "input_boolean.motionlight_onlywhendark",
+          "cycle_switch": "switch.terrasse_aussenlampe8",
+          "auto_flag": "input_boolean.motionlight_autostate",
+          "transition": 0,
+          "override_select": "input_select.motionlight_dropdown"
+        }
+      }
+    },
+    "context": {
+      "id": "01M8M1MRGG05DDRND72TBGRA8K",
+      "parent_id": "01M8M1MRGGCWQSP4FZMV0KG6KR",
+      "user_id": null
+    }
+  },
+  "logbookEntries": [
+    {
+      "name": "MotionLight_Außen ",
+      "message": "triggered by state of input_select.motionlight_dropdown",
+      "source": "state of input_select.motionlight_dropdown",
+      "entity_id": "automation.motion_light_blueprint",
+      "context_id": "01M8M1MRGG05DDRND72TBGRA8K",
+      "item_id": "1795896175562",
+      "run_id": "f62a61d8afd80d77f5b661c4c33106b7",
+      "domain": "automation",
+      "when": 1795969147.409105
+    }
+  ]
+}

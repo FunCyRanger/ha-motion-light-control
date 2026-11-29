@@ -9,7 +9,7 @@ blueprint:
     1. Create 3 toggle helpers: Master Enable, Only When Dark, Auto State
     2. Create 1 dropdown helper: Motion Override with options Auto, On, Off
     3. Add this blueprint as an automation and select your entities
-    4. (Optional) Cycle Switch: one press cycles Auto → On → Off → Auto
+    4. (Optional) Cycle Switch: one press cycles Auto → On → Off → Auto. Do NOT select a controlled light/switch as cycle switch.
 
     Behavior:
     • Any motion → lights turn on
@@ -126,7 +126,7 @@ actions:
                 state: 'on'
               - condition: template
                 value_template: >-
-                  {{ states(override_select_entity) != 'off' }}
+                  {{ states(override_select_entity) | lower != 'off' }}
               - condition: template
                 value_template: >-
                   {{ not states(dark_mode_switch_entity) == 'on' or states('sun.sun') == 'below_horizon' }}
@@ -137,9 +137,8 @@ actions:
                 data:
                   transition: !input transition
               - if:
-                  - condition: state
-                    entity_id: !input override_select
-                    state: 'auto'
+                  - condition: template
+                    value_template: "{{ states(override_select) | lower == 'auto' }}"
                   - condition: template
                     value_template: "{{ lights_were_off }}"
                 then:
@@ -157,9 +156,8 @@ actions:
               - condition: state
                 entity_id: !input enable_switch
                 state: 'on'
-              - condition: state
-                entity_id: !input override_select
-                state: 'auto'
+              - condition: template
+                value_template: "{{ states(override_select) | lower == 'auto' }}"
             then:
               - wait_for_trigger:
                   - trigger: motion.detected
@@ -198,9 +196,8 @@ actions:
             then:
               - choose:
                   - conditions:
-                      - condition: state
-                        entity_id: !input override_select
-                        state: 'on'
+                      - condition: template
+                        value_template: "{{ states(override_select) | lower == 'on' }}"
                     sequence:
                       - action: homeassistant.turn_on
                         target:
@@ -208,9 +205,8 @@ actions:
                         data:
                           transition: !input transition
                   - conditions:
-                      - condition: state
-                        entity_id: !input override_select
-                        state: 'off'
+                      - condition: template
+                        value_template: "{{ states(override_select) | lower == 'off' }}"
                     sequence:
                       - action: homeassistant.turn_off
                         target:
@@ -218,9 +214,8 @@ actions:
                         data:
                           transition: !input transition
                   - conditions:
-                      - condition: state
-                        entity_id: !input override_select
-                        state: 'auto'
+                      - condition: template
+                        value_template: "{{ states(override_select) | lower == 'auto' }}"
                     sequence:
                       # Blink once to indicate auto mode (on-off-on-off, 300 ms each)
                       - action: homeassistant.turn_on
