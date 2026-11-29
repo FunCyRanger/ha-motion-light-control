@@ -114,18 +114,22 @@ actions:
             id: detected
         sequence:
           - variables:
+              motion_sensors_list: !input motion_sensors
+              light_entities_list: !input light_entities
+              override_select_entity: !input override_select
+              dark_mode_switch_entity: !input dark_mode_switch
               lights_were_off: >-
-                {{ expand(light_entities) | selectattr('state', 'eq', 'off') | list | count > 0 }}
+                {{ expand(light_entities_list) | selectattr('state', 'eq', 'off') | list | count > 0 }}
           - if:
               - condition: state
                 entity_id: !input enable_switch
                 state: 'on'
               - condition: template
                 value_template: >-
-                  {{ states(override_select) != 'off' }}
+                  {{ states(override_select_entity) != 'off' }}
               - condition: template
                 value_template: >-
-                  {{ not states(dark_mode_switch) == 'on' or states('sun.sun') == 'below_horizon' }}
+                  {{ not states(dark_mode_switch_entity) == 'on' or states('sun.sun') == 'below_horizon' }}
             then:
               - action: homeassistant.turn_on
                 target:
@@ -147,6 +151,8 @@ actions:
           - condition: trigger
             id: cleared
         sequence:
+          - variables:
+              motion_sensors_list: !input motion_sensors
           - if:
               - condition: state
                 entity_id: !input enable_switch
@@ -167,7 +173,7 @@ actions:
                   - if:
                       - condition: template
                         value_template: >-
-                          {{ expand(motion_sensors) | selectattr('state', 'eq', 'on') | list | count == 0 }}
+                          {{ expand(motion_sensors_list) | selectattr('state', 'eq', 'on') | list | count == 0 }}
                       - condition: state
                         entity_id: !input auto_flag
                         state: 'on'
@@ -239,10 +245,12 @@ actions:
                       - delay:
                           milliseconds: 300
                       # Then normal auto logic based on current motion state
+                      - variables:
+                          motion_sensors_list: !input motion_sensors
                       - if:
                           - condition: template
                             value_template: >-
-                              {{ expand(motion_sensors) | selectattr('state', 'eq', 'on') | list | count > 0 }}
+                              {{ expand(motion_sensors_list) | selectattr('state', 'eq', 'on') | list | count > 0 }}
                         then:
                           - action: homeassistant.turn_on
                             target:
@@ -261,6 +269,7 @@ actions:
                           - action: input_boolean.turn_off
                             target:
                               entity_id: !input auto_flag
+
       - conditions:
           - condition: trigger
             id: cycle_switch_pressed
