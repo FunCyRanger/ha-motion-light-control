@@ -140,7 +140,7 @@ actions:
                   transition: !input transition
               - if:
                   - condition: template
-                    value_template: "{{ states(override_select) | lower == 'auto' }}"
+                    value_template: "{{ states(override_select_entity) | lower == 'auto' }}"
                   - condition: template
                     value_template: "{{ lights_were_off }}"
                 then:
@@ -154,12 +154,13 @@ actions:
         sequence:
           - variables:
               motion_sensors_list: !input motion_sensors
+              override_select_entity: !input override_select
           - if:
               - condition: state
                 entity_id: !input enable_switch
                 state: 'on'
               - condition: template
-                value_template: "{{ states(override_select) | lower == 'auto' }}"
+                value_template: "{{ states(override_select_entity) | lower == 'auto' }}"
             then:
               - wait_for_trigger:
                   - trigger: motion.detected
@@ -191,6 +192,10 @@ actions:
           - condition: trigger
             id: override_changed
         sequence:
+          - variables:
+              motion_sensors_list: !input motion_sensors
+              light_entities_list: !input light_entities
+              override_select_entity: !input override_select
           - if:
               - condition: state
                 entity_id: !input enable_switch
@@ -199,7 +204,7 @@ actions:
               - choose:
                   - conditions:
                       - condition: template
-                        value_template: "{{ states(override_select) | lower == 'on' }}"
+                        value_template: "{{ states(override_select_entity) | lower == 'on' }}"
                     sequence:
                       - action: homeassistant.turn_on
                         target:
@@ -208,7 +213,7 @@ actions:
                           transition: !input transition
                   - conditions:
                       - condition: template
-                        value_template: "{{ states(override_select) | lower == 'off' }}"
+                        value_template: "{{ states(override_select_entity) | lower == 'off' }}"
                     sequence:
                       - action: homeassistant.turn_off
                         target:
@@ -217,7 +222,7 @@ actions:
                           transition: !input transition
                   - conditions:
                       - condition: template
-                        value_template: "{{ states(override_select) | lower == 'auto' }}"
+                        value_template: "{{ states(override_select_entity) | lower == 'auto' }}"
                     sequence:
                       # Blink once to indicate auto mode (on-off-on-off, 300 ms each)
                       - action: homeassistant.turn_on

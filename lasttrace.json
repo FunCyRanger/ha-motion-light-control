@@ -1,12 +1,12 @@
 {
   "trace": {
     "last_step": "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0",
-    "run_id": "75124c5f4b51641c83671f89c5a47845",
+    "run_id": "7b8fbfb635d51f3414885522766c7369",
     "state": "stopped",
     "script_execution": "finished",
     "timestamp": {
-      "start": "2026-11-29T16:24:13.923661+00:00",
-      "finish": "2026-11-29T16:24:13.925544+00:00"
+      "start": "2026-11-29T16:32:51.280553+00:00",
+      "finish": "2026-11-29T16:32:51.282285+00:00"
     },
     "domain": "automation",
     "item_id": "1795896175562",
@@ -15,24 +15,24 @@
       "trigger/2": [
         {
           "path": "trigger/2",
-          "timestamp": "2026-11-29T16:24:13.923753+00:00",
+          "timestamp": "2026-11-29T16:32:51.280614+00:00",
           "changed_variables": {
             "this": {
               "entity_id": "automation.motion_light_blueprint",
               "state": "on",
               "attributes": {
                 "id": "1795896175562",
-                "last_triggered": "2026-11-29T16:24:10.968322+00:00",
+                "last_triggered": "2026-11-29T16:32:48.847574+00:00",
                 "mode": "single",
                 "current": 0,
                 "friendly_name": "MotionLight_Außen "
               },
-              "last_changed": "2026-11-29T16:23:16.571911+00:00",
-              "last_reported": "2026-11-29T16:24:10.970198+00:00",
-              "last_updated": "2026-11-29T16:24:10.970198+00:00",
+              "last_changed": "2026-11-29T16:32:25.748404+00:00",
+              "last_reported": "2026-11-29T16:32:48.849308+00:00",
+              "last_updated": "2026-11-29T16:32:48.849308+00:00",
               "context": {
-                "id": "01M8M1Y0YR1Q8BXJHKNNCFS6MP",
-                "parent_id": "01M8M1Y0YQ5VFN04ZC2FHRYZ3R",
+                "id": "01M8M2DTPFFEQ3PYSWAJ2RKXHJ",
+                "parent_id": "01M8M2DTPFPVZC3SC2F7GE21Y0",
                 "user_id": null
               }
             },
@@ -54,11 +54,11 @@
                   "editable": true,
                   "friendly_name": "MotionLight_dropdown"
                 },
-                "last_changed": "2026-11-29T16:24:10.968082+00:00",
-                "last_reported": "2026-11-29T16:24:10.968082+00:00",
-                "last_updated": "2026-11-29T16:24:10.968082+00:00",
+                "last_changed": "2026-11-29T16:32:48.847372+00:00",
+                "last_reported": "2026-11-29T16:32:48.847372+00:00",
+                "last_updated": "2026-11-29T16:32:48.847372+00:00",
                 "context": {
-                  "id": "01M8M1Y0YQ5VFN04ZC2FHRYZ3R",
+                  "id": "01M8M2DTPFPVZC3SC2F7GE21Y0",
                   "parent_id": null,
                   "user_id": "2f30cd13280546a88789011be1bf57e8"
                 }
@@ -75,11 +75,11 @@
                   "editable": true,
                   "friendly_name": "MotionLight_dropdown"
                 },
-                "last_changed": "2026-11-29T16:24:13.923592+00:00",
-                "last_reported": "2026-11-29T16:24:13.923592+00:00",
-                "last_updated": "2026-11-29T16:24:13.923592+00:00",
+                "last_changed": "2026-11-29T16:32:51.280482+00:00",
+                "last_reported": "2026-11-29T16:32:51.280482+00:00",
+                "last_updated": "2026-11-29T16:32:51.280482+00:00",
                 "context": {
-                  "id": "01M8M1Y3V30H4DVA9NSPFXE3CV",
+                  "id": "01M8M2DX2G8V7JCSMQ2QPJN11B",
                   "parent_id": null,
                   "user_id": "2f30cd13280546a88789011be1bf57e8"
                 }
@@ -94,11 +94,11 @@
       "action/0": [
         {
           "path": "action/0",
-          "timestamp": "2026-11-29T16:24:13.923859+00:00",
+          "timestamp": "2026-11-29T16:32:51.280707+00:00",
           "changed_variables": {
             "context": {
-              "id": "01M8M1Y3V3M4CYD5EN30MAA20B",
-              "parent_id": "01M8M1Y3V30H4DVA9NSPFXE3CV",
+              "id": "01M8M2DX2GY41ZMP6G096V3GXF",
+              "parent_id": "01M8M2DX2G8V7JCSMQ2QPJN11B",
               "user_id": null
             }
           },
@@ -110,7 +110,7 @@
       "action/0/choose/0": [
         {
           "path": "action/0/choose/0",
-          "timestamp": "2026-11-29T16:24:13.923913+00:00",
+          "timestamp": "2026-11-29T16:32:51.280750+00:00",
           "result": {
             "result": false
           }
@@ -119,7 +119,7 @@
       "action/0/choose/0/conditions/0": [
         {
           "path": "action/0/choose/0/conditions/0",
-          "timestamp": "2026-11-29T16:24:13.923934+00:00",
+          "timestamp": "2026-11-29T16:32:51.280769+00:00",
           "result": {
             "result": false
           }
@@ -128,7 +128,7 @@
       "action/0/choose/1": [
         {
           "path": "action/0/choose/1",
-          "timestamp": "2026-11-29T16:24:13.923964+00:00",
+          "timestamp": "2026-11-29T16:32:51.280798+00:00",
           "result": {
             "result": false
           }
@@ -137,7 +137,7 @@
       "action/0/choose/1/conditions/0": [
         {
           "path": "action/0/choose/1/conditions/0",
-          "timestamp": "2026-11-29T16:24:13.923977+00:00",
+          "timestamp": "2026-11-29T16:32:51.280811+00:00",
           "result": {
             "result": false
           }
@@ -146,7 +146,7 @@
       "action/0/choose/2": [
         {
           "path": "action/0/choose/2",
-          "timestamp": "2026-11-29T16:24:13.923999+00:00",
+          "timestamp": "2026-11-29T16:32:51.280834+00:00",
           "result": {
             "result": true
           }
@@ -155,7 +155,7 @@
       "action/0/choose/2/conditions/0": [
         {
           "path": "action/0/choose/2/conditions/0",
-          "timestamp": "2026-11-29T16:24:13.924035+00:00",
+          "timestamp": "2026-11-29T16:32:51.280845+00:00",
           "result": {
             "result": true
           }
@@ -164,7 +164,7 @@
       "action/0/choose/2/sequence/0": [
         {
           "path": "action/0/choose/2/sequence/0",
-          "timestamp": "2026-11-29T16:24:13.924123+00:00",
+          "timestamp": "2026-11-29T16:32:51.280906+00:00",
           "result": {
             "choice": "then"
           }
@@ -173,7 +173,7 @@
       "action/0/choose/2/sequence/0/if": [
         {
           "path": "action/0/choose/2/sequence/0/if",
-          "timestamp": "2026-11-29T16:24:13.924148+00:00",
+          "timestamp": "2026-11-29T16:32:51.280928+00:00",
           "result": {
             "result": true
           }
@@ -182,7 +182,7 @@
       "action/0/choose/2/sequence/0/if/condition/0": [
         {
           "path": "action/0/choose/2/sequence/0/if/condition/0",
-          "timestamp": "2026-11-29T16:24:13.924160+00:00",
+          "timestamp": "2026-11-29T16:32:51.280941+00:00",
           "result": {
             "result": true
           }
@@ -191,7 +191,7 @@
       "action/0/choose/2/sequence/0/if/condition/0/entity_id/0": [
         {
           "path": "action/0/choose/2/sequence/0/if/condition/0/entity_id/0",
-          "timestamp": "2026-11-29T16:24:13.924172+00:00",
+          "timestamp": "2026-11-29T16:32:51.280953+00:00",
           "result": {
             "result": true,
             "state": "on",
@@ -202,13 +202,13 @@
       "action/0/choose/2/sequence/0/then/0": [
         {
           "path": "action/0/choose/2/sequence/0/then/0",
-          "timestamp": "2026-11-29T16:24:13.924238+00:00"
+          "timestamp": "2026-11-29T16:32:51.281017+00:00"
         }
       ],
       "action/0/choose/2/sequence/0/then/0/choose/0": [
         {
           "path": "action/0/choose/2/sequence/0/then/0/choose/0",
-          "timestamp": "2026-11-29T16:24:13.924266+00:00",
+          "timestamp": "2026-11-29T16:32:51.281086+00:00",
           "result": {
             "result": null
           }
@@ -217,7 +217,7 @@
       "action/0/choose/2/sequence/0/then/0/choose/0/conditions/0": [
         {
           "path": "action/0/choose/2/sequence/0/then/0/choose/0/conditions/0",
-          "timestamp": "2026-11-29T16:24:13.924278+00:00",
+          "timestamp": "2026-11-29T16:32:51.281103+00:00",
           "error": "In 'template' condition: UndefinedError: 'override_select' is undefined",
           "template_errors": [
             "'override_select' is undefined"
@@ -227,7 +227,7 @@
       "action/0/choose/2/sequence/0/then/0/choose/1": [
         {
           "path": "action/0/choose/2/sequence/0/then/0/choose/1",
-          "timestamp": "2026-11-29T16:24:13.924761+00:00",
+          "timestamp": "2026-11-29T16:32:51.281542+00:00",
           "result": {
             "result": null
           }
@@ -236,7 +236,7 @@
       "action/0/choose/2/sequence/0/then/0/choose/1/conditions/0": [
         {
           "path": "action/0/choose/2/sequence/0/then/0/choose/1/conditions/0",
-          "timestamp": "2026-11-29T16:24:13.924780+00:00",
+          "timestamp": "2026-11-29T16:32:51.281562+00:00",
           "error": "In 'template' condition: UndefinedError: 'override_select' is undefined",
           "template_errors": [
             "'override_select' is undefined"
@@ -246,7 +246,7 @@
       "action/0/choose/2/sequence/0/then/0/choose/2": [
         {
           "path": "action/0/choose/2/sequence/0/then/0/choose/2",
-          "timestamp": "2026-11-29T16:24:13.925116+00:00",
+          "timestamp": "2026-11-29T16:32:51.281840+00:00",
           "result": {
             "result": null
           }
@@ -255,7 +255,7 @@
       "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0": [
         {
           "path": "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0",
-          "timestamp": "2026-11-29T16:24:13.925136+00:00",
+          "timestamp": "2026-11-29T16:32:51.281860+00:00",
           "error": "In 'template' condition: UndefinedError: 'override_select' is undefined",
           "template_errors": [
             "'override_select' is undefined"
@@ -684,8 +684,8 @@
       }
     },
     "context": {
-      "id": "01M8M1Y3V3M4CYD5EN30MAA20B",
-      "parent_id": "01M8M1Y3V30H4DVA9NSPFXE3CV",
+      "id": "01M8M2DX2GY41ZMP6G096V3GXF",
+      "parent_id": "01M8M2DX2G8V7JCSMQ2QPJN11B",
       "user_id": null
     }
   },
@@ -695,11 +695,11 @@
       "message": "triggered by state of input_select.motionlight_dropdown",
       "source": "state of input_select.motionlight_dropdown",
       "entity_id": "automation.motion_light_blueprint",
-      "context_id": "01M8M1Y3V3M4CYD5EN30MAA20B",
+      "context_id": "01M8M2DX2GY41ZMP6G096V3GXF",
       "item_id": "1795896175562",
-      "run_id": "75124c5f4b51641c83671f89c5a47845",
+      "run_id": "7b8fbfb635d51f3414885522766c7369",
       "domain": "automation",
-      "when": 1795969453.9237924
+      "when": 1795969971.280653
     }
   ]
 }
