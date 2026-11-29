@@ -1,38 +1,39 @@
 {
   "trace": {
-    "last_step": "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0",
-    "run_id": "7b8fbfb635d51f3414885522766c7369",
+    "last_step": "action/0/choose/2/sequence/1/then/0/choose/0/sequence/0",
+    "run_id": "9dafc6a2701139d7b168ff5f5f0d3987",
     "state": "stopped",
-    "script_execution": "finished",
+    "script_execution": "error",
     "timestamp": {
-      "start": "2026-11-29T16:32:51.280553+00:00",
-      "finish": "2026-11-29T16:32:51.282285+00:00"
+      "start": "2026-11-29T16:40:18.966697+00:00",
+      "finish": "2026-11-29T16:40:18.970867+00:00"
     },
     "domain": "automation",
     "item_id": "1795896175562",
+    "error": "not a valid option at 'transition'",
     "trigger": "state of input_select.motionlight_dropdown",
     "trace": {
       "trigger/2": [
         {
           "path": "trigger/2",
-          "timestamp": "2026-11-29T16:32:51.280614+00:00",
+          "timestamp": "2026-11-29T16:40:18.966747+00:00",
           "changed_variables": {
             "this": {
               "entity_id": "automation.motion_light_blueprint",
               "state": "on",
               "attributes": {
                 "id": "1795896175562",
-                "last_triggered": "2026-11-29T16:32:48.847574+00:00",
+                "last_triggered": "2026-11-29T16:40:15.394295+00:00",
                 "mode": "single",
                 "current": 0,
                 "friendly_name": "MotionLight_Außen "
               },
-              "last_changed": "2026-11-29T16:32:25.748404+00:00",
-              "last_reported": "2026-11-29T16:32:48.849308+00:00",
-              "last_updated": "2026-11-29T16:32:48.849308+00:00",
+              "last_changed": "2026-11-29T16:39:58.652000+00:00",
+              "last_reported": "2026-11-29T16:40:15.397821+00:00",
+              "last_updated": "2026-11-29T16:40:15.397821+00:00",
               "context": {
-                "id": "01M8M2DTPFFEQ3PYSWAJ2RKXHJ",
-                "parent_id": "01M8M2DTPFPVZC3SC2F7GE21Y0",
+                "id": "01M8M2VES2ECBJ0WB0VXZ1PZT2",
+                "parent_id": "01M8M2VES16G1V7F1WW11TF8ZD",
                 "user_id": null
               }
             },
@@ -54,11 +55,11 @@
                   "editable": true,
                   "friendly_name": "MotionLight_dropdown"
                 },
-                "last_changed": "2026-11-29T16:32:48.847372+00:00",
-                "last_reported": "2026-11-29T16:32:48.847372+00:00",
-                "last_updated": "2026-11-29T16:32:48.847372+00:00",
+                "last_changed": "2026-11-29T16:40:15.394044+00:00",
+                "last_reported": "2026-11-29T16:40:15.394044+00:00",
+                "last_updated": "2026-11-29T16:40:15.394044+00:00",
                 "context": {
-                  "id": "01M8M2DTPFPVZC3SC2F7GE21Y0",
+                  "id": "01M8M2VES16G1V7F1WW11TF8ZD",
                   "parent_id": null,
                   "user_id": "2f30cd13280546a88789011be1bf57e8"
                 }
@@ -75,11 +76,11 @@
                   "editable": true,
                   "friendly_name": "MotionLight_dropdown"
                 },
-                "last_changed": "2026-11-29T16:32:51.280482+00:00",
-                "last_reported": "2026-11-29T16:32:51.280482+00:00",
-                "last_updated": "2026-11-29T16:32:51.280482+00:00",
+                "last_changed": "2026-11-29T16:40:18.966627+00:00",
+                "last_reported": "2026-11-29T16:40:18.966627+00:00",
+                "last_updated": "2026-11-29T16:40:18.966627+00:00",
                 "context": {
-                  "id": "01M8M2DX2G8V7JCSMQ2QPJN11B",
+                  "id": "01M8M2VJ8P5H7EP8EH5F064Y69",
                   "parent_id": null,
                   "user_id": "2f30cd13280546a88789011be1bf57e8"
                 }
@@ -94,14 +95,22 @@
       "action/0": [
         {
           "path": "action/0",
-          "timestamp": "2026-11-29T16:32:51.280707+00:00",
+          "timestamp": "2026-11-29T16:40:18.966842+00:00",
           "changed_variables": {
             "context": {
-              "id": "01M8M2DX2GY41ZMP6G096V3GXF",
-              "parent_id": "01M8M2DX2G8V7JCSMQ2QPJN11B",
+              "id": "01M8M2VJ8PVEH71TCM579N9M4Y",
+              "parent_id": "01M8M2VJ8P5H7EP8EH5F064Y69",
               "user_id": null
-            }
+            },
+            "motion_sensors_list": [
+              "binary_sensor.cam1_face_detection"
+            ],
+            "light_entities_list": [
+              "switch.terrasse_aussenlampe8"
+            ],
+            "override_select_entity": "input_select.motionlight_dropdown"
           },
+          "error": "not a valid option at 'transition'",
           "result": {
             "choice": 2
           }
@@ -110,7 +119,7 @@
       "action/0/choose/0": [
         {
           "path": "action/0/choose/0",
-          "timestamp": "2026-11-29T16:32:51.280750+00:00",
+          "timestamp": "2026-11-29T16:40:18.966886+00:00",
           "result": {
             "result": false
           }
@@ -119,7 +128,7 @@
       "action/0/choose/0/conditions/0": [
         {
           "path": "action/0/choose/0/conditions/0",
-          "timestamp": "2026-11-29T16:32:51.280769+00:00",
+          "timestamp": "2026-11-29T16:40:18.966905+00:00",
           "result": {
             "result": false
           }
@@ -128,7 +137,7 @@
       "action/0/choose/1": [
         {
           "path": "action/0/choose/1",
-          "timestamp": "2026-11-29T16:32:51.280798+00:00",
+          "timestamp": "2026-11-29T16:40:18.966936+00:00",
           "result": {
             "result": false
           }
@@ -137,7 +146,7 @@
       "action/0/choose/1/conditions/0": [
         {
           "path": "action/0/choose/1/conditions/0",
-          "timestamp": "2026-11-29T16:32:51.280811+00:00",
+          "timestamp": "2026-11-29T16:40:18.966948+00:00",
           "result": {
             "result": false
           }
@@ -146,7 +155,7 @@
       "action/0/choose/2": [
         {
           "path": "action/0/choose/2",
-          "timestamp": "2026-11-29T16:32:51.280834+00:00",
+          "timestamp": "2026-11-29T16:40:18.966969+00:00",
           "result": {
             "result": true
           }
@@ -155,7 +164,7 @@
       "action/0/choose/2/conditions/0": [
         {
           "path": "action/0/choose/2/conditions/0",
-          "timestamp": "2026-11-29T16:32:51.280845+00:00",
+          "timestamp": "2026-11-29T16:40:18.966980+00:00",
           "result": {
             "result": true
           }
@@ -164,34 +173,50 @@
       "action/0/choose/2/sequence/0": [
         {
           "path": "action/0/choose/2/sequence/0",
-          "timestamp": "2026-11-29T16:32:51.280906+00:00",
+          "timestamp": "2026-11-29T16:40:18.967080+00:00",
+          "changed_variables": {
+            "motion_sensors_list": [
+              "binary_sensor.cam1_face_detection"
+            ],
+            "light_entities_list": [
+              "switch.terrasse_aussenlampe8"
+            ],
+            "override_select_entity": "input_select.motionlight_dropdown"
+          }
+        }
+      ],
+      "action/0/choose/2/sequence/1": [
+        {
+          "path": "action/0/choose/2/sequence/1",
+          "timestamp": "2026-11-29T16:40:18.967127+00:00",
+          "error": "not a valid option at 'transition'",
           "result": {
             "choice": "then"
           }
         }
       ],
-      "action/0/choose/2/sequence/0/if": [
+      "action/0/choose/2/sequence/1/if": [
         {
-          "path": "action/0/choose/2/sequence/0/if",
-          "timestamp": "2026-11-29T16:32:51.280928+00:00",
+          "path": "action/0/choose/2/sequence/1/if",
+          "timestamp": "2026-11-29T16:40:18.967161+00:00",
           "result": {
             "result": true
           }
         }
       ],
-      "action/0/choose/2/sequence/0/if/condition/0": [
+      "action/0/choose/2/sequence/1/if/condition/0": [
         {
-          "path": "action/0/choose/2/sequence/0/if/condition/0",
-          "timestamp": "2026-11-29T16:32:51.280941+00:00",
+          "path": "action/0/choose/2/sequence/1/if/condition/0",
+          "timestamp": "2026-11-29T16:40:18.967191+00:00",
           "result": {
             "result": true
           }
         }
       ],
-      "action/0/choose/2/sequence/0/if/condition/0/entity_id/0": [
+      "action/0/choose/2/sequence/1/if/condition/0/entity_id/0": [
         {
-          "path": "action/0/choose/2/sequence/0/if/condition/0/entity_id/0",
-          "timestamp": "2026-11-29T16:32:51.280953+00:00",
+          "path": "action/0/choose/2/sequence/1/if/condition/0/entity_id/0",
+          "timestamp": "2026-11-29T16:40:18.967206+00:00",
           "result": {
             "result": true,
             "state": "on",
@@ -199,67 +224,60 @@
           }
         }
       ],
-      "action/0/choose/2/sequence/0/then/0": [
+      "action/0/choose/2/sequence/1/then/0": [
         {
-          "path": "action/0/choose/2/sequence/0/then/0",
-          "timestamp": "2026-11-29T16:32:51.281017+00:00"
-        }
-      ],
-      "action/0/choose/2/sequence/0/then/0/choose/0": [
-        {
-          "path": "action/0/choose/2/sequence/0/then/0/choose/0",
-          "timestamp": "2026-11-29T16:32:51.281086+00:00",
+          "path": "action/0/choose/2/sequence/1/then/0",
+          "timestamp": "2026-11-29T16:40:18.967290+00:00",
+          "error": "not a valid option at 'transition'",
           "result": {
-            "result": null
+            "choice": 0
           }
         }
       ],
-      "action/0/choose/2/sequence/0/then/0/choose/0/conditions/0": [
+      "action/0/choose/2/sequence/1/then/0/choose/0": [
         {
-          "path": "action/0/choose/2/sequence/0/then/0/choose/0/conditions/0",
-          "timestamp": "2026-11-29T16:32:51.281103+00:00",
-          "error": "In 'template' condition: UndefinedError: 'override_select' is undefined",
-          "template_errors": [
-            "'override_select' is undefined"
-          ]
-        }
-      ],
-      "action/0/choose/2/sequence/0/then/0/choose/1": [
-        {
-          "path": "action/0/choose/2/sequence/0/then/0/choose/1",
-          "timestamp": "2026-11-29T16:32:51.281542+00:00",
+          "path": "action/0/choose/2/sequence/1/then/0/choose/0",
+          "timestamp": "2026-11-29T16:40:18.967321+00:00",
           "result": {
-            "result": null
+            "result": true
           }
         }
       ],
-      "action/0/choose/2/sequence/0/then/0/choose/1/conditions/0": [
+      "action/0/choose/2/sequence/1/then/0/choose/0/conditions/0": [
         {
-          "path": "action/0/choose/2/sequence/0/then/0/choose/1/conditions/0",
-          "timestamp": "2026-11-29T16:32:51.281562+00:00",
-          "error": "In 'template' condition: UndefinedError: 'override_select' is undefined",
-          "template_errors": [
-            "'override_select' is undefined"
-          ]
-        }
-      ],
-      "action/0/choose/2/sequence/0/then/0/choose/2": [
-        {
-          "path": "action/0/choose/2/sequence/0/then/0/choose/2",
-          "timestamp": "2026-11-29T16:32:51.281840+00:00",
+          "path": "action/0/choose/2/sequence/1/then/0/choose/0/conditions/0",
+          "timestamp": "2026-11-29T16:40:18.967337+00:00",
           "result": {
-            "result": null
+            "result": true,
+            "entities": [
+              "input_select.motionlight_dropdown"
+            ]
           }
         }
       ],
-      "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0": [
+      "action/0/choose/2/sequence/1/then/0/choose/0/sequence/0": [
         {
-          "path": "action/0/choose/2/sequence/0/then/0/choose/2/conditions/0",
-          "timestamp": "2026-11-29T16:32:51.281860+00:00",
-          "error": "In 'template' condition: UndefinedError: 'override_select' is undefined",
-          "template_errors": [
-            "'override_select' is undefined"
-          ]
+          "path": "action/0/choose/2/sequence/1/then/0/choose/0/sequence/0",
+          "timestamp": "2026-11-29T16:40:18.967531+00:00",
+          "error": "not a valid option at 'transition'",
+          "result": {
+            "params": {
+              "domain": "homeassistant",
+              "service": "turn_on",
+              "service_data": {
+                "transition": 0,
+                "entity_id": [
+                  "switch.terrasse_aussenlampe8"
+                ]
+              },
+              "target": {
+                "entity_id": [
+                  "switch.terrasse_aussenlampe8"
+                ]
+              }
+            },
+            "running_script": false
+          }
         }
       ]
     },
@@ -353,7 +371,7 @@
                       "if": [
                         {
                           "condition": "template",
-                          "value_template": "{{ states(override_select) | lower == 'auto' }}"
+                          "value_template": "{{ states(override_select_entity) | lower == 'auto' }}"
                         },
                         {
                           "condition": "template",
@@ -385,7 +403,8 @@
                   "variables": {
                     "motion_sensors_list": [
                       "binary_sensor.cam1_face_detection"
-                    ]
+                    ],
+                    "override_select_entity": "input_select.motionlight_dropdown"
                   }
                 },
                 {
@@ -397,7 +416,7 @@
                     },
                     {
                       "condition": "template",
-                      "value_template": "{{ states(override_select) | lower == 'auto' }}"
+                      "value_template": "{{ states(override_select_entity) | lower == 'auto' }}"
                     }
                   ],
                   "then": [
@@ -469,6 +488,17 @@
               ],
               "sequence": [
                 {
+                  "variables": {
+                    "motion_sensors_list": [
+                      "binary_sensor.cam1_face_detection"
+                    ],
+                    "light_entities_list": [
+                      "switch.terrasse_aussenlampe8"
+                    ],
+                    "override_select_entity": "input_select.motionlight_dropdown"
+                  }
+                },
+                {
                   "if": [
                     {
                       "condition": "state",
@@ -483,7 +513,7 @@
                           "conditions": [
                             {
                               "condition": "template",
-                              "value_template": "{{ states(override_select) | lower == 'on' }}"
+                              "value_template": "{{ states(override_select_entity) | lower == 'on' }}"
                             }
                           ],
                           "sequence": [
@@ -504,7 +534,7 @@
                           "conditions": [
                             {
                               "condition": "template",
-                              "value_template": "{{ states(override_select) | lower == 'off' }}"
+                              "value_template": "{{ states(override_select_entity) | lower == 'off' }}"
                             }
                           ],
                           "sequence": [
@@ -525,7 +555,7 @@
                           "conditions": [
                             {
                               "condition": "template",
-                              "value_template": "{{ states(override_select) | lower == 'auto' }}"
+                              "value_template": "{{ states(override_select_entity) | lower == 'auto' }}"
                             }
                           ],
                           "sequence": [
@@ -684,8 +714,8 @@
       }
     },
     "context": {
-      "id": "01M8M2DX2GY41ZMP6G096V3GXF",
-      "parent_id": "01M8M2DX2G8V7JCSMQ2QPJN11B",
+      "id": "01M8M2VJ8PVEH71TCM579N9M4Y",
+      "parent_id": "01M8M2VJ8P5H7EP8EH5F064Y69",
       "user_id": null
     }
   },
@@ -695,11 +725,11 @@
       "message": "triggered by state of input_select.motionlight_dropdown",
       "source": "state of input_select.motionlight_dropdown",
       "entity_id": "automation.motion_light_blueprint",
-      "context_id": "01M8M2DX2GY41ZMP6G096V3GXF",
+      "context_id": "01M8M2VJ8PVEH71TCM579N9M4Y",
       "item_id": "1795896175562",
-      "run_id": "7b8fbfb635d51f3414885522766c7369",
+      "run_id": "9dafc6a2701139d7b168ff5f5f0d3987",
       "domain": "automation",
-      "when": 1795969971.280653
+      "when": 1795970418.966787
     }
   ]
 }
